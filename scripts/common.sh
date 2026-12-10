@@ -46,10 +46,10 @@ load_config() {
     # The per-VM configuration is deliberately editable, trusted shell code.
     # shellcheck source=../configs/default.conf
     source "$VM_DIR/vm.conf"
-    [[ ${RAM_MB:-} =~ ^[0-9]+$ && $RAM_MB -ge 256 ]] || die "RAM_MB must be at least 256"
-    [[ ${CPUS:-} =~ ^[0-9]+$ && $CPUS -ge 1 && $CPUS -le 256 ]] || die "CPUS must be 1..256"
-    [[ ${ADB_PORT:-} =~ ^[0-9]+$ && $ADB_PORT -ge 1024 && $ADB_PORT -le 65535 ]] || die "ADB_PORT must be 1024..65535"
-    [[ ${VNC_DISPLAY:-} =~ ^(-1|[0-9]+)$ && $VNC_DISPLAY -ge -1 && $VNC_DISPLAY -le 59635 ]] || die "Invalid VNC_DISPLAY"
+    [[ ${RAM_MB:-} =~ ^[1-9][0-9]{0,5}$ && $RAM_MB -ge 256 ]] || die "RAM_MB must be 256..999999, without leading zeroes"
+    [[ ${CPUS:-} =~ ^[1-9][0-9]{0,2}$ && $CPUS -le 256 ]] || die "CPUS must be 1..256, without leading zeroes"
+    [[ ${ADB_PORT:-} =~ ^[1-9][0-9]{0,4}$ && $ADB_PORT -ge 1024 && $ADB_PORT -le 65535 ]] || die "ADB_PORT must be 1024..65535, without leading zeroes"
+    [[ ${VNC_DISPLAY:-} =~ ^(-1|0|[1-9][0-9]{0,4})$ && $VNC_DISPLAY -le 59635 ]] || die "Invalid VNC_DISPLAY"
     [[ ${ACCEL:-} == auto || $ACCEL == kvm || $ACCEL == tcg ]] || die "ACCEL must be auto, kvm, or tcg"
 }
 
