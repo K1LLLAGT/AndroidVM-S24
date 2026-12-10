@@ -1,0 +1,8 @@
+/images/*
+/logs/*
+/snapshots/*
+/backups/*
+!/images/.gitkeep
+!/logs/.gitkeep
+!/snapshots/.gitkeep
+!/backups/.gitkeep
